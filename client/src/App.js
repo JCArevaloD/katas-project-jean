@@ -1,22 +1,53 @@
-import logo from './logo.svg';
+import logo from './js.svg';
+import logo2 from './logo.svg';
 import './App.css';
+import {BrowserRouter, Routes, Route} from 'react-router-dom';
+import AddUser from './components/AddUser.jsx';
+// import { useState } from 'react';
+// import Swal from "sweetalert2";
 
 function App() {
+  // const [inputValue, setInputValue] = useState("");
   return (
     <div className="App">
+      <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+          <div className="container-fluid">
+            <a className="navbar-brand" href="/">Inicio</a>
+            <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+              <span className="navbar-toggler-icon"></span>
+            </button>
+            <div className="collapse navbar-collapse" id="navbarSupportedContent">
+              <ul className="navbar-nav me-auto mb-2 mb-lg-0">
+                <li className="nav-item">
+                  <a className="nav-link" href="adduser">Add User</a>
+                </li>
+                <li className="nav-item">
+                  <img src={logo2} className="App-logo2" width="10%" height="10%" alt="logo" />
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
+        <h1>Plataforma de Optimización y Evaluación de KATAS Técnicas</h1>
+        <BrowserRouter>
+          <Routes>
+            <Route path='/adduser' element={<AddUser/>}></Route>
+          </Routes>
+        </BrowserRouter>
         <p>
-          Edit <code>src/App.js</code> and save to reload.
+          App desarrollada por <code>Jean Carlo Arevalo Diaz</code>.
         </p>
         <a
           className="App-link"
-          href="https://reactjs.org"
+          href="https://github.com/JCArevaloD/katas-project-jean.git"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Learn React
+          Link del repo de GitHub
         </a>
+        <img src={logo2} className="App-logo" width="20%" height="20%" alt="logo" />
+         <img src={logo} className="App-logo" width="10%" height="10%" alt="logo" />
       </header>
     </div>
   );

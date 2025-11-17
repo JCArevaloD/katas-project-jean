@@ -1,0 +1,37 @@
+{
+  "name": "katas-project-jean",
+  "version": "0.1.0",
+  "description": "Proyecto desarrollado para la prueba Cloud Challenge 3 Kata Senior, Optimizacion de proceso de katas: registro de participantes y jurados, captura y storage de calificaciones, publicacion de resultados en Confluence, generacion automatica de ranking y validacion de umbral minimo.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon server/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JCArevaloD/katas-project-jean.git"
+  },
+  "keywords": [
+    "katas",
+    "react",
+    "fullstack",
+    "bootstrap",
+    "axios"
+  ],
+  "author": "Ing. Jean Carlo Arevalo Diaz",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/JCArevaloD/katas-project-jean/issues"
+  },
+  "homepage": "https://github.com/JCArevaloD/katas-project-jean#readme",
+  "dependencies": {
+    "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "mongoose": "^8.19.4",
+    "nodemon": "^3.1.11",
+    "sweetalert2": "^11.26.3",
+    "uniqid": "^5.4.0"
+  }
+}
