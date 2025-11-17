@@ -37,12 +37,14 @@ const AddUser = () => {
     };
 
     return (
-        <div className="container">
-            <div className="row">
-                <h2 className="mt-4">Registrar Usuario</h2>
+            <div className="container">
+                <div className='row'>
+                <h2 className='ms-1 mt-4 offset-md-2 border rounded p-4 mt-2 shadow'>
+                    Registrar Usuario
+                </h2>
             </div>
             <div className="row">
-                <div className="col-md-6 offset-md-3 border rounded p-4 mt-2 shadow">
+                <div className="ms-1 mt-4 offset-md-3 border rounded p-4 mt-2 shadow">
 
                     <div className="mb-3">
                         <label className="form-label">Nombre</label>
@@ -87,7 +89,7 @@ const AddUser = () => {
                     </div>
 
                     <button onClick={registerUser} className="btn btn-outline-primary">
-                        Register
+                        Registrar
                     </button>
                 </div>
             </div>

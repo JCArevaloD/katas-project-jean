@@ -3,6 +3,9 @@ import logo2 from './logo.svg';
 import './App.css';
 import {BrowserRouter, Routes, Route} from 'react-router-dom';
 import AddUser from './components/AddUser.jsx';
+import GetJudges from './components/GetJudges.jsx';
+import GetParticipants from './components/GetParticipants.jsx';
+import RateParticipant from './components/RateParticipant.jsx';
 // import { useState } from 'react';
 // import Swal from "sweetalert2";
 
@@ -19,7 +22,16 @@ function App() {
             <div className="collapse navbar-collapse" id="navbarSupportedContent">
               <ul className="navbar-nav me-auto mb-2 mb-lg-0">
                 <li className="nav-item">
-                  <a className="nav-link" href="adduser">Add User</a>
+                  <a className="nav-link" href="adduser">Registrar Usuario</a>
+                </li>
+                <li className="nav-item">
+                  <a className="nav-link" href="getjudges">Lista de Jurados</a>
+                </li>
+                <li className="nav-item">
+                  <a className="nav-link" href="getparticipants">Lista de Participantes</a>
+                </li>
+                <li className="nav-item">
+                  <a className="nav-link" href="rateparticipant">Calificar Participante</a>
                 </li>
                 <li className="nav-item">
                   <img src={logo2} className="App-logo2" width="10%" height="10%" alt="logo" />
@@ -33,6 +45,9 @@ function App() {
         <BrowserRouter>
           <Routes>
             <Route path='/adduser' element={<AddUser/>}></Route>
+            <Route path='/getjudges' element={<GetJudges/>}></Route>
+            <Route path='/getparticipants' element={<GetParticipants/>}></Route>
+            <Route path='/rateparticipant' element={<RateParticipant/>}></Route>
           </Routes>
         </BrowserRouter>
         <p>

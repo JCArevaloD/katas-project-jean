@@ -20,7 +20,7 @@ app.use(cors());
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use('/api/user', routes);
+app.use('/api', routes);
 
 app.listen(PORT, () => {
     console.log(`El servidor está corriendo en el puerto ${PORT}`);
