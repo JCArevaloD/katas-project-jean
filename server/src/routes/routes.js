@@ -1,10 +1,8 @@
 const express = require('express');
-const UserSchema = require('../models/user');
 const ParticipantSchema = require('../models/participant');
 const JudgeSchema = require('../models/judge');
 
 const router = express.Router();
-const User = UserSchema;
 const Participant = ParticipantSchema;
 const Judge = JudgeSchema;
 
