@@ -24,6 +24,39 @@ const GetResults = () => {
     fetchResults();
   }, []);
 
+  const generateSummaryJSON = () => {
+    const sorted = Object.entries(results)
+        .sort(([, a], [, b]) => b.finalGrade - a.finalGrade);
+
+    const resumen = sorted.map(([participantId, data], index) => {
+        const position = index + 1;
+
+        return {
+        position,
+        participantId,
+        name: data.name,
+        profileGradeSum: data.profileGradeSum,
+        communicationGradeSum: data.communicationGradeSum,
+        technicalGradeSum: data.technicalGradeSum,
+        finalGrade: Number(data.finalGrade.toFixed(2)),
+        approved: data.approved
+        };
+    });
+
+    const jsonString = JSON.stringify(resumen, null, 2);
+    const blob = new Blob([jsonString], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "JSON con resumen de resultados.json";
+    link.click();
+  
+    // Liberar memoria
+    URL.revokeObjectURL(url);
+  };
+
+
   if (loading) {
     return <p>Cargando resultados...</p>;
   }
@@ -81,6 +114,16 @@ const GetResults = () => {
             </tbody>
           </table>
         )}
+        <button 
+            className="btn btn-info mt-3" 
+            onClick={() => {
+                const summary = generateSummaryJSON();
+                console.log(summary);
+                alert("Resumen generado en consola como JSON");
+            }}
+            >
+            Generar JSON de Resumen
+        </button>
       </div>
     </div>
   );
