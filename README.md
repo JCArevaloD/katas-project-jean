@@ -92,3 +92,5 @@ npm start
 6. Abre en tu navegador [http://localhost:3000](http://localhost:3000)
 
 7. Listo!
+
+Este proyecto fue desarrollado por Jean Carlo Arevalo Diaz, para solucionar el desafio presentado por la prueba de conocimiento Kata Senior - Cloud Challenge 3 | Optimización del Proceso de Katas.
