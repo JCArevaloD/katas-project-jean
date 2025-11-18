@@ -1,70 +1,94 @@
-# Getting Started with Create React App
+# Katas Project - Plataforma de Evaluación de Participantes
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Este proyecto es una **plataforma web de evaluación de participantes** que permite a los jurados calificar a los participantes en diferentes criterios, listar tanto los usuarios como los jurados, posibilidad de eliminación de los mismos, calcular nota final, detallar si el usuario aprobó, mostrar un ranking ordenado de los participantes y generar un resumen en formato JSON descargable.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 📦 Tecnologías utilizadas
 
-### `npm start`
+- **Frontend:** React.js  
+- **Backend:** Node.js + Express  
+- **Frontend:** Bootstrap 
+- **Base de datos:** MongoDB (Mongoose)  
+- **Notificaciones / UI:** SweetAlert2  
+- **HTTP requests:** Axios  
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## ⚙️ Funcionalidades
 
-### `npm test`
+### 1. Registro de calificaciones
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Los jurados pueden calificar a cada participante en tres categorías:
+  - **Perfil/Hoja de Vida:** porcentaje 10%
+  - **Habilidad comunicativa:** porcentaje 35%
+  - **Conocimiento técnico/desarrollo:** porcentaje 55%
+- La calificación máxima por categoría se define mediante la variable de ambiente `NOTA_MAXIMA`.
 
-### `npm run build`
+### 2. Cálculo de resultados finales
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Se suman las calificaciones de cada participante por criterio provistas por los jurados y se calcula una nota final ponderada.
+- Se determina si el participante está **aprobado** si supera o iguala el 75% del puntaje máximo.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 3. Ranking de participantes
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- La tabla muestra todos los participantes con:
+  - Posición en el ranking
+  - ID
+  - Nombre
+  - Calificaciones por categoría
+  - Nota final
+  - Estado aprobado
 
-### `npm run eject`
+### 4. Generación de resumen JSON
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- Se puede generar un **archivo JSON descargable** con todo el resumen de resultados.
+- El JSON incluye:
+  - Posición
+  - ID del participante
+  - Nombre
+  - Calificaciones por categoría
+  - Nota final
+  - Estado aprobado
+  - Medalla (oro, plata, bronce si aplica)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## ⚡ Instalación
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+1. Clona el repositorio:
 
-## Learn More
+```bash
+git clone https://github.com/JCArevaloD/katas-project-jean.git
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+2. Instala las dependencias del backend:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+cd katas-project-jean
+npm install
+```
 
-### Code Splitting
+3. Instala las dependencias del frontend:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+cd client
+npm install
+```
 
-### Analyzing the Bundle Size
+4. Inicia el backend:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```bash
+npm start
+```
 
-### Making a Progressive Web App
+5. Inicia el frontend:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```bash
+cd client
+npm start
+```
 
-### Advanced Configuration
+6. Abre en tu navegador [http://localhost:3000](http://localhost:3000)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+7. Listo!
