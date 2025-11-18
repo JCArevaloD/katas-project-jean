@@ -1,10 +1,10 @@
-import logo from './js.svg';
 import logo2 from './logo.svg';
 import './App.css';
 import {BrowserRouter, Routes, Route} from 'react-router-dom';
 import AddUser from './components/AddUser.jsx';
 import GetJudges from './components/GetJudges.jsx';
 import GetParticipants from './components/GetParticipants.jsx';
+import GetResults from './components/GetResults.jsx';
 import RateParticipant from './components/RateParticipant.jsx';
 // import { useState } from 'react';
 // import Swal from "sweetalert2";
@@ -19,10 +19,13 @@ function App() {
             <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
               <span className="navbar-toggler-icon"></span>
             </button>
-            <div className="collapse navbar-collapse" id="navbarSupportedContent">
+            <div className="collapse navbar-collapse" id="navbarSupportedContent" style={{ color: "cyan" }}>
               <ul className="navbar-nav me-auto mb-2 mb-lg-0">
                 <li className="nav-item">
                   <a className="nav-link" href="adduser">Registrar Usuario</a>
+                </li>
+                <li className="nav-item">
+                  <a className="nav-link" href="getresults">Ranking de Participantes y Resultados</a>
                 </li>
                 <li className="nav-item">
                   <a className="nav-link" href="getjudges">Lista de Jurados</a>
@@ -48,6 +51,7 @@ function App() {
             <Route path='/getjudges' element={<GetJudges/>}></Route>
             <Route path='/getparticipants' element={<GetParticipants/>}></Route>
             <Route path='/rateparticipant' element={<RateParticipant/>}></Route>
+            <Route path='/getresults' element={<GetResults/>}></Route>
           </Routes>
         </BrowserRouter>
         <p>
@@ -61,8 +65,7 @@ function App() {
         >
           Link del repo de GitHub
         </a>
-        <img src={logo2} className="App-logo" width="20%" height="20%" alt="logo" />
-         <img src={logo} className="App-logo" width="10%" height="10%" alt="logo" />
+          <img src={logo2} className="App-logo" width="10%" height="10%" alt="logo" />
       </header>
     </div>
   );

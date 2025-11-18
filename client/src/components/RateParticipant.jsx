@@ -3,6 +3,9 @@ import SelectUser from "./SelectUser";
 import { rateParticipantService } from "../services/rateService";
 import Swal from "sweetalert2";
 
+
+const NOTA_MAXIMA = Number(process.env.REACT_APP_NOTA_MAXIMA);
+
 const RateParticipant = () => {
   const [selectedParticipant, setSelectedParticipant] = useState("");
   const [selectedJudge, setSelectedJudge] = useState("");
@@ -80,21 +83,19 @@ const RateParticipant = () => {
                         <input style={{ width: "20%", textAlign: "center" }}
                         type="number"
                         className="form-control"
-                        step=".1"
                         value={profileGrade}
                         onChange={(e) => setProfileGrade(Number(e.target.value))}
                         min={0}
-                        max={5}
+                        max={NOTA_MAXIMA}
                         />
 
                         <label className="mt-3 mb-1">Califica la habilidad de comunicación (35%)</label>
                         <input style={{ width: "20%", textAlign: "center" }}
                         type="number"
                         className="form-control"
-                        step=".1"
                         value={communicationGrade}
                         onChange={(e) => setCommunicationGrade(Number(e.target.value))}
-                        max={5}
+                        max={NOTA_MAXIMA}
                         min={0}
                         />
 
@@ -102,10 +103,9 @@ const RateParticipant = () => {
                         <input style={{ width: "20%", textAlign: "center" }}
                         type="number"
                         className="form-control"
-                        step=".1"
                         value={technicalGrade}
                         onChange={(e) => setTechnicalGrade(Number(e.target.value))}
-                        max={5}
+                        max={NOTA_MAXIMA}
                         min={0}
                         />
                     </div>

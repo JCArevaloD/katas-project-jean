@@ -7,3 +7,8 @@ export const rateParticipantService = async (grade) => {
     
     return await axios.post(`${API_URL}/api/grade/rateparticipant`, grade);
 };
+
+export const getResultsService = async () => {
+    console.log('Obteniendo resultados...' );
+    return await axios.get(`${API_URL}/api/grade/getresults`);
+};

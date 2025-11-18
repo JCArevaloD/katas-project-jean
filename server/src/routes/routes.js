@@ -2,6 +2,7 @@ const express = require('express');
 const ParticipantSchema = require('../models/participant');
 const JudgeSchema = require('../models/judge');
 const GradeSchema = require('../models/grade');
+const getResultsService = require('../services/getResults.js');
 
 const router = express.Router();
 const Participant = ParticipantSchema;
@@ -57,17 +58,23 @@ router.get('/user/getparticipants', async (req, res) => {
 router.delete('/user/deleteuser/:userId', async (req, res) => {
     const { userId } = req.params;
     try {
-        console.log('Intentando eliminar usuario xxxxxxxxxxxxxxxxx con userId:', userId);
         const deletedJudge = await Judge.findOneAndDelete({ userId });
         console.log('Intentando eliminar jurado con userId:', userId);
         if (deletedJudge) {
             console.log('Jurado eliminado:', deletedJudge.name);
             return res.status(201).send('Jurado eliminado exitosamente');
         }
+        console.log('Intentando eliminar participante con userId:', userId);
         const deletedParticipant = await Participant.findOneAndDelete({ userId });
         if (deletedParticipant) {
             console.log('Participante eliminado:', deletedParticipant.name);
             return res.status(201).send('Participante eliminado exitosamente');
+        }
+        console.log('Intentando eliminar calificaciones con userId:', userId);
+        const deletedGrade = await Participant.findOneAndDelete({ userId });
+        if (deletedGrade) {
+            console.log('Notas eliminadas');
+            return res.status(201).send('Calificaciones eliminadas exitosamente');
         }
         console.log('Usuario no encontrado con userId:', userId);
         res.status(404).send('Usuario no encontrado');
@@ -100,6 +107,15 @@ router.post('/grade/rateparticipant', async (req, res) => {
             res.status(500).send('Error al calificar participante: ' + err);
         });
     }
+});
+
+router.get('/grade/getresults', async (req, res) => {
+  try {
+    const results = await getResultsService();
+    res.json(results);
+  } catch (err) {
+    res.status(500).json({ error: 'Error obteniendo resultados' });
+  }
 });
 
 module.exports = router;

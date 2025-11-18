@@ -1,14 +1,12 @@
 import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import { getJudgesService, deleteUserService } from "../services/userService";
-import axios from "axios";
 
 const GetJudges = () => {
     const [judges, setJudges] = useState([]);
 
     async function deleteUser(user) {
         try {
-            console.log(`/api/user/deleteuser/${user.userId}`);
             const res = await deleteUserService(user);
             console.log("Usuario eliminado exitosamente:", res.data);
             Swal.fire({
@@ -73,7 +71,7 @@ const GetJudges = () => {
                         judges.map(user => (
                             <li
                                 key={user._id}
-                                className="list-group-item bg-transparent text-white d-flex justify-content-between align-items-center"
+                                className="list-group-item bg-transparent text-white d-flex justify-content-between align-items-center" style={{ fontSize: "1.3rem"}}
                             >
                                 <span style={{ width: "15%" }}>
                                     {user.userId}
